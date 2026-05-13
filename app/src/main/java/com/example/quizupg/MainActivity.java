@@ -1,4 +1,4 @@
-package com.example.quizz_app;
+package com.example.quizupg;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -15,7 +15,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.quizz_app.R;
+import com.example.quizupg.R;
 import com.google.firebase.auth.FirebaseAuth;
 public class MainActivity extends AppCompatActivity {
     private EditText etMail, etPassword;

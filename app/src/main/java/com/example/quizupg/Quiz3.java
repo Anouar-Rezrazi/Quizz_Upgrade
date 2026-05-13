@@ -1,4 +1,4 @@
-package com.example.quizz_app;
+package com.example.quizupg;
 
 import android.content.Intent;
 import android.os.Bundle;

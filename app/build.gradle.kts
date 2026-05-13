@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.quizz_app"
+    namespace = "com.example.quizupg"
     compileSdk {
         version = release(36)
     }
 
     defaultConfig {
-        applicationId = "com.example.quizz_app"
+        applicationId = "com.example.quizupg"
         minSdk = 29
         targetSdk = 36
         versionCode = 1
@@ -39,6 +39,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.activity)
     implementation(libs.constraintlayout)
+    implementation(libs.firebase.firestore)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
@@ -46,4 +47,5 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:34.11.0"))
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.firebase:firebase-auth")
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
 }

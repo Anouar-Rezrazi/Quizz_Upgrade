@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Quizz_app_style">
         <activity
+            android:name=".LeaderboardActivity"
+            android:exported="false" />
+        <activity
             android:name=".activity_score"
             android:exported="false" />
         <activity

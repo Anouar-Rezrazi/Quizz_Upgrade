@@ -15,8 +15,8 @@
         android:layout_height="200dp"
         android:layout_gravity="center"
         android:src="@drawable/logo"
-        android:layout_marginTop="20dp"
-        />
+        android:layout_marginTop="20dp" />
+
     <TextView
         android:id="@+id/textView"
         android:layout_width="match_parent"
@@ -24,7 +24,8 @@
         android:text="Your score is : "
         android:textSize="30sp"
         android:textColor="@color/colorPrimaryDark"
-        android:gravity="center"/>
+        android:gravity="center" />
+
     <TextView
         android:id="@+id/textView2"
         android:layout_width="match_parent"
@@ -34,18 +35,32 @@
         android:textSize="30sp"
         android:textColor="@color/colorPrimary"
         android:gravity="center"
-        android:layout_marginTop="20dp"/>
+        android:layout_marginTop="20dp" />
 
     <ProgressBar
         android:id="@+id/progressBar"
-        style="?android:attr/progressBarStyle"
+        style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp" />
+
+    <!-- 👇 New leaderboard button -->
+    <Button
+        android:id="@+id/button_leaderboard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:text="🏆 Leaderboard"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:background="@color/colorPrimary" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="horizontal">
+
         <Button
             android:id="@+id/button_tryagain"
             android:layout_width="match_parent"
@@ -57,6 +72,7 @@
             android:textSize="20sp"
             android:textStyle="bold"
             android:text="Try Again" />
+
         <Button
             android:id="@+id/button_logout"
             android:layout_width="match_parent"
@@ -69,8 +85,5 @@
             android:textStyle="bold"
             android:text="Log Out" />
     </LinearLayout>
-
-
-
 
 </LinearLayout>

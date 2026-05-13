@@ -1,4 +1,4 @@
-package com.example.quizz_app;
+package com.example.quizupg;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -14,40 +14,40 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import java.nio.charset.CoderResult;
-
-public class Quiz1 extends AppCompatActivity {
+public class Quiz5 extends AppCompatActivity {
     RadioGroup rg;
     RadioButton rb;
     Button btnNext;
-    String correctResponse="Paris";
+    String correctResponse="100°C";
     int score;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_quiz1);
+        setContentView(R.layout.activity_quiz5);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
         rg = findViewById(R.id.rg);
-        btnNext = findViewById(R.id.buttonNext);
+        btnNext=findViewById(R.id.buttonNext);
+        Intent i1=getIntent();
         btnNext.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                score = i1.getIntExtra("score",0);
                 if(rg.getCheckedRadioButtonId()==-1){
-                    Toast.makeText(Quiz1.this, "Merci de choisir une réponse SVP !", Toast.LENGTH_SHORT).show();
-                }else {
+                    Toast.makeText(getApplicationContext(), "Merci de choisir une réponse SVP !", Toast.LENGTH_SHORT).show();
+                }else{
                     rb = findViewById(rg.getCheckedRadioButtonId());
                     if(rb.getText().toString().equals(correctResponse)){
-                        score+=1;
+                        score += 1;
                     }
-                    Intent i1 = new Intent(getApplicationContext(),Quiz2.class);
-                    i1.putExtra("score",score);
-                    startActivity(i1);
+                    Intent i2 = new Intent(getApplicationContext(), activity_score.class);
+                    i2.putExtra("score",score);
+                    startActivity(i2);
                     finish();
                     overridePendingTransition(R.anim.exit,R.anim.entry);
                 }

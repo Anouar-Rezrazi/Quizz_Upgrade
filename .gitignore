@@ -1,6 +1,6 @@
 *.iml
 .gradle
-/local.properties
+local.properties
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -12,4 +12,11 @@
 /captures
 .externalNativeBuild
 .cxx
-local.properties
+
+# Firebase - contains sensitive project credentials
+app/google-services.json
+
+# Signing keystores
+*.keystore
+*.jks
+key.properties

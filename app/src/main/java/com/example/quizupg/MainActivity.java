@@ -24,14 +24,14 @@ public class MainActivity extends AppCompatActivity {
     private FirebaseAuth mAuth;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
         mAuth = FirebaseAuth.getInstance();
         // Add this right after:
         if (mAuth.getCurrentUser() != null) {
-            startActivity(new Intent(this, Quiz1.class));
+            startActivity(new Intent(this, HomeActivity.class));
             finish();
             return; // important — stop onCreate from continuing
         }
-        super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         mAuth = FirebaseAuth.getInstance();
@@ -65,9 +65,9 @@ public class MainActivity extends AppCompatActivity {
                 mAuth.signInWithEmailAndPassword(email, password).addOnCompleteListener(task -> {
                     android.util.Log.d("FirebaseAuthDebug", "onComplete fired, success=" + task.isSuccessful());
                     if (task.isSuccessful()) {
-                        android.util.Log.d("FirebaseAuthDebug", "Navigating to Quiz1");
+                        android.util.Log.d("FirebaseAuthDebug", "Navigating to HomeActivity");
                         Toast.makeText(MainActivity.this, "Login Successful", Toast.LENGTH_SHORT).show();
-                        Intent i1 = new Intent(getApplicationContext(), Quiz1.class);
+                        Intent i1 = new Intent(getApplicationContext(), HomeActivity.class);
                         startActivity(i1);
                         finish();
                     } else {

@@ -108,6 +108,9 @@ public class Register extends AppCompatActivity {
                                 Map<String, Object> userDoc = new HashMap<>();
                                 userDoc.put("displayName", name);
                                 userDoc.put("email", mail);
+                                userDoc.put("profileUrl", "");
+                                userDoc.put("total_questions", 0L);
+                                userDoc.put("total_games", 0L);
 
                                 db.collection("users").document(user.getUid())
                                         .set(userDoc)

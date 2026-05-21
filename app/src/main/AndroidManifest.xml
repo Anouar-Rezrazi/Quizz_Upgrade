@@ -2,6 +2,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <queries>
+        <package android:name="com.google.android.gms" />
+    </queries>
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -12,25 +21,19 @@
         android:supportsRtl="true"
         android:theme="@style/Quizz_app_style">
         <activity
+            android:name=".DynamicQuizActivity"
+            android:exported="false" />
+        <activity
+            android:name=".HomeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".HistoryActivity"
+            android:exported="false" />
+        <activity
             android:name=".LeaderboardActivity"
             android:exported="false" />
         <activity
             android:name=".activity_score"
-            android:exported="false" />
-        <activity
-            android:name=".Quiz5"
-            android:exported="false" />
-        <activity
-            android:name=".Quiz4"
-            android:exported="false" />
-        <activity
-            android:name=".Quiz3"
-            android:exported="false" />
-        <activity
-            android:name=".Quiz2"
-            android:exported="false" />
-        <activity
-            android:name=".Quiz1"
             android:exported="false" />
         <activity
             android:name=".Register"
